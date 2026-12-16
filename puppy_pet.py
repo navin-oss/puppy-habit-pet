@@ -1364,6 +1364,172 @@ def format_interval(seconds):
     return f"{seconds // 60} minute {seconds % 60} second"
 
 
+# Mind-blowing concepts bank: (title, category, samjhaav, example)
+CONCEPT_BANK = [
+    ('Binary Search', 'DSA', 'Sorted array mein beech dekh kar aadha kaat do. 10 lakh items mein sirf 20 steps — O(log n).', 'Phone book mein naam dhoondhna bhi yahi hai.'),
+    ('Two Pointers', 'DSA', 'Do ungliyaan dono sire se chalao, beech mein milo. Pair sum O(n) mein.', 'Sorted array mein do number jinka jod target ho.'),
+    ('Sliding Window', 'DSA', 'Ek khidki array par sarakti hai, andar ka hisaab update hota rehta hai. Subarray problems ka raja.', '7 din ki sabse zyada baarish wala hafta.'),
+    ('Prefix Sum', 'DSA', 'Pehle se jod kar rakho, phir kisi bhi hisse ka sum ek ghataav mein.', 'Bijli bill: mahine ka kharcha cumulative meter se.'),
+    ('Kadane Algorithm', 'DSA', 'Maximum subarray sum ek hi pass mein — negative hua toh nayi shuruaat.', 'Share bazaar mein sabse achha munafa wala daur.'),
+    ('Dutch National Flag', 'DSA', 'Teen rangon ko ek pass mein alag karo — 0,1,2 sort O(n) mein.', 'Laal, safed, neeli gendein teen dheron mein.'),
+    ('Moore Voting', 'DSA', 'Majority element bina count rakhe — vote katauti se jeetne wala bachta hai.', 'Election mein aadhe se zyada vote wala neta.'),
+    ('Floyd Cycle Detection', 'DSA', 'Kachhua aur khargosh linked list mein daudao, cycle hai toh milenge.', 'Gol ghumti gali mein tez dost peeche se aa milega.'),
+    ('Reverse Linked List', 'DSA', 'Teen pointer — prev, curr, next — list ulti ho jati hai O(n) mein.', 'Train ke dabbon ka order ulta karna.'),
+    ('Fast & Slow Pointer', 'DSA', 'Ek tez, ek dheere — beech wala node bina length jaane mil jata hai.', 'Race mein tez wala do guna, jab wo khatm kare dheere wala beech mein.'),
+    ('Stack — Bracket Matching', 'DSA', 'Khula bracket push, band aaye toh pop. Galat order turant pakda jata hai.', 'Code editor laal nishan yahi se lagata hai.'),
+    ('Monotonic Stack', 'DSA', 'Stack hamesha badhta ya ghatta rakho — next greater element O(n) mein.', 'Har building ke liye usse unchi agli building.'),
+    ('Queue — BFS', 'DSA', 'Level by level phailna. Sabse chhota raasta bina weight ke graph mein.', 'Pani mein lehar har disha mein barabar phailti hai.'),
+    ('Deque', 'DSA', 'Dono sire se daalo-nikalo. Sliding window maximum ka hathiyaar.', 'Dono darwaze wali bus.'),
+    ('HashMap', 'DSA', 'Key se seedha value, average O(1). Two Sum isi se tez hota hai.', 'Dictionary mein shabd se matlab turant.'),
+    ('HashSet', 'DSA', 'Duplicate pakadne ka sabse tez tareeka — hai ya nahi, O(1).', 'Party mein bina bulaye mehmaan pakadna.'),
+    ('Heap / Priority Queue', 'DSA', 'Sabse chhota ya bada hamesha upar. Top-K problems ka dost.', 'Hospital emergency — sabse gambhir pehle.'),
+    ('Trie', 'DSA', 'Shabdon ka ped — prefix search bijli ki tez. Autocomplete yahi hai.', 'Google search ke sujhaav trie se aate hain.'),
+    ('Binary Tree Traversal', 'DSA', 'Inorder, preorder, postorder — ped ko padhne ke teen tareeke.', 'Family tree ko alag-alag order mein bulana.'),
+    ('BST', 'DSA', 'Left chhota, right bada — search O(log n), inorder matlab sorted.', 'Almari mein number ke hisaab se filein.'),
+    ('AVL / Balanced Tree', 'DSA', 'Ped khud santulan rakhta hai taaki search kabhi slow na ho.', 'Ek taraf jhuka ped gir jata hai, santulan zaroori.'),
+    ('Heap Sort', 'DSA', 'Heap bana kar ek-ek bada nikalo — O(n log n), extra jagah nahi.', 'Sabse bada aam baar-baar chunna.'),
+    ('Merge Sort', 'DSA', 'Todo, sort karo, jodo. Hamesha O(n log n), stable bhi.', 'Taash ke patte do dheron mein baant kar jodna.'),
+    ('Quick Sort', 'DSA', 'Pivot chuno, chhote-bade alag karo, dohrao. Average sabse tez.', 'Ek vidyarthi se chhote left, bade right khade karo.'),
+    ('Counting Sort', 'DSA', 'Range chhoti ho toh gin kar sort karo — O(n), comparison hi nahi.', 'Exam ke marks 0-100 gin kar list banao.'),
+    ('Radix Sort', 'DSA', 'Ank-dar-ank sort karo, lakhon number bhi tez.', 'Pin code ke ankon se chitthiyan baantna.'),
+    ('Recursion', 'DSA', 'Function khud ko chhoti problem ke saath bulata hai. Base case jaan hai.', 'Russian gudiya ke andar gudiya.'),
+    ('Backtracking', 'DSA', 'Raasta try karo, band gali toh peeche hato. Sudoku, N-Queens yahi hai.', 'Bhool-bhulaiya mein nishan laga kar chalna.'),
+    ('Dynamic Programming', 'DSA', 'Chhoti problems ke jawab yaad rakho, dobara mat ginno.', 'Fibonacci DP se 40 steps, bina DP crores.'),
+    ('Memoization', 'DSA', 'Recursion + yaadash — ek baar ginna, hamesha yaad.', 'Ek baar raasta yaad, phir kabhi bhatakna nahi.'),
+    ('Knapsack', 'DSA', 'Bag mein seemit jagah, zyada se zyada keemat — DP ka classic.', 'Yatra bag mein zaroori samaan chunna.'),
+    ('LCS', 'DSA', 'Do shabdon ki sabse lambi common kataar — diff tool yahi hai.', 'Do draft mein kya badla, LCS batata hai.'),
+    ('Edit Distance', 'DSA', 'Ek shabd ko dusra banane ke kam se kam badlav.', "Spell checker 'teh' ko 'the' yahi se sujhata hai."),
+    ('Graph — DFS', 'DSA', 'Gehraai mein ghuso, phir peeche hato. Cycle aur component pakdo.', 'Gufa ki har gali ek-ek karke dekhna.'),
+    ('Dijkstra', 'DSA', 'Sabse sasta raasta, heap ke saath. Maps ka dil.', 'Sheher se sheher sabse kam petrol wala raasta.'),
+    ('Bellman-Ford', 'DSA', 'Negative weight bhi chalega, dheere lekin pakka.', 'Jahan kuch raaston par paisa milta bhi hai.'),
+    ('Floyd-Warshall', 'DSA', 'Har jodi ke beech sabse chhota raasta, ek saath.', 'Saare shehron ke beech ki doori ki table.'),
+    ('Topological Sort', 'DSA', 'Kaam ka sahi order — pehle ye, phir woh. DAG par chalta hai.', 'Pehle moje, phir joote. Ulta nahi chalega.'),
+    ('Union-Find', 'DSA', 'Doston ke group jodo aur poochho — ek hi group mein hain kya?', 'Social network mein connection check.'),
+    ('Kruskal MST', 'DSA', 'Sabse sasti taaron se saare sheher jodo, cycle mat banao.', 'Gaon-gaon bijli ki line sabse kam kharche mein.'),
+    ('Prim MST', 'DSA', 'Ek sheher se shuru, sabse sasta padosi jodte jao.', 'Ped ki tehniyaan phailti hain.'),
+    ('Bit Manipulation', 'DSA', '0-1 ke khel se tez hisaab — XOR se duplicate gayab.', 'Light switch on-off se ganit.'),
+    ('XOR Trick', 'DSA', 'a XOR a = 0. Ek akela number bheed mein turant milta hai.', 'Jode gayab, akela bacha.'),
+    ('Power of Two Check', 'DSA', 'n & (n-1) == 0 matlab power of two. Ek line ka jaadu.', '16, 32, 64 — sab par kaam karega.'),
+    ('Segment Tree', 'DSA', 'Range query aur update dono O(log n).', 'Scoreboard par kisi bhi hisse ka total turant.'),
+    ('Fenwick Tree', 'DSA', 'Prefix sum update ke saath, segment tree se halka.', 'Roz ke kharche ka chalta total.'),
+    ('KMP Pattern Matching', 'DSA', 'Pattern mein khud ki jaankari se peeche hatna band — O(n) search.', 'Ctrl+F ka tez raaz.'),
+    ('Rabin-Karp', 'DSA', 'Hash se pattern dhoondho, plagiarism checker yahi hai.', 'Copy-paste pakadne wala teacher.'),
+    ('Greedy Algorithm', 'DSA', 'Har step par sabse achha faisla — kabhi-kabhi poora jawab sahi.', 'Sikke se khulle paise kam se kam sikkon mein.'),
+    ('Activity Selection', 'DSA', 'Jo kaam pehle khatm, use pehle chuno — zyada se zyada kaam.', 'Ek hall mein zyada se zyada meeting.'),
+    ('Huffman Coding', 'DSA', 'Zyada use hone wale akshar ko chhota code — file chhoti.', 'ZIP file ka ek raaz.'),
+    ('Divide & Conquer', 'DSA', 'Badi problem todo, chhoti jeeto, jodo. Merge sort yahi hai.', 'Badi roti tukdon mein khana.'),
+    ('Meet in the Middle', 'DSA', 'Aadha-aadha gin kar jodo — 2^n ko 2^(n/2) kar do.', 'Do dost aadha-aadha kaam karke milte hain.'),
+    ('Reservoir Sampling', 'DSA', 'Behti nadi se barabar chance wala namuna, bina poora rakhe.', 'Live stream se random comment chunna.'),
+    ('Bloom Filter', 'DSA', "'Pakka nahi hai' ya 'shayad hai' — bahut kam jagah mein.", 'Username liya gaya hai ya nahi, pehli jaanch.'),
+    ('LRU Cache', 'DSA', 'Jo sabse purana use hua, use bahar karo. HashMap + linked list.', 'Mez par wahi kitaabein jo roz padhte ho.'),
+    ('Consistent Hashing', 'DSA', 'Server badle toh bhi zyada data na hile.', 'Gol mez par kursi badalna.'),
+    ('Big-O Notation', 'DSA', 'Input badhne par samay kitna badhega — algorithm ki report card.', 'O(n) seedhi line, O(n²) pahad.'),
+    ('Amortized Analysis', 'DSA', 'Kabhi-kabhi mehenga, average mein sasta — ArrayList doubling.', 'Ek baar badi almari, phir saalon aaram.'),
+    ('Tail Recursion', 'DSA', 'Aakhri kaam recursion ho toh stack bacha sakte ho.', 'Seedhi ke aakhri kadam par bojh nahi.'),
+    ('Graph Coloring', 'DSA', 'Padosi ka rang alag — map, timetable, register allocation.', 'Exam timetable mein takraav rokna.'),
+    ('How Internet Works', 'Tech', 'DNS naam ko address banata hai, packets safar karte hain, browser page banata hai.', 'Website khulna ek second ka safar hai.'),
+    ('HTTP vs HTTPS', 'Tech', 'HTTPS mein data band lifafe mein jata hai, HTTP khule postcard jaisa.', 'Bank site par taala ka nishan dekho.'),
+    ('DNS', 'Tech', 'Internet ki phone book — naam se number (IP) milta hai.', 'navinai.xyz ka address DNS dhoondhta hai.'),
+    ('IP Address', 'Tech', 'Har device ka pata, jaise ghar ka number. IPv4 aur IPv6 do roop.', '192.168.1.1 tumhare router ka pata.'),
+    ('TCP vs UDP', 'Tech', 'TCP pakka pahunchata hai, UDP tez lekin guarantee nahi.', 'Video call UDP, bank transfer TCP.'),
+    ('REST API', 'Tech', 'GET, POST, PUT, DELETE se server se baat — waiter wala model.', 'Weather app API se mausam maangti hai.'),
+    ('JSON', 'Tech', 'Data bhejne ka halka format — key-value jodiyan.', '{name: Navin, level: 5} bas itna sa.'),
+    ('Database Index', 'Tech', 'Kitaab ke peeche wala index — search scan se sau guna tez.', 'Bina index poori kitaab palatna padta hai.'),
+    ('ACID', 'Tech', 'Bank jaise kaam ke chaar niyam — aadha kaam kabhi save nahi.', 'Paisa kata toh jama bhi hoga, beech mein nahi atkega.'),
+    ('SQL JOIN', 'Tech', 'Do tables ko common column se jodna.', 'Student aur marks jod kar topper nikalo.'),
+    ('NoSQL', 'Tech', 'Table nahi, document — badalte data ke liye lachila.', 'MongoDB mein JSON jaise document.'),
+    ('Caching', 'Tech', 'Baar-baar maangi cheez paas rakho — tez jawab, kam bojh.', 'Chai ki ketli mez par, kitchen door hai.'),
+    ('CDN', 'Tech', 'Website ki copy duniya bhar mein — paas wale server se tez load.', 'Video paas ke sheher se aata hai.'),
+    ('Load Balancer', 'Tech', 'Bheed ko kai serveron mein baanto — koi ek na doobe.', 'Bank mein kai counter, line baant di.'),
+    ('Microservices', 'Tech', 'Ek badi app ke chhote-chhote hisse, har ek alag chale.', 'Restaurant mein alag-alag counter.'),
+    ('Monolith', 'Tech', 'Sab kuch ek hi app mein — shuruaat ke liye simple aur sahi.', 'Chhoti dukaan ek hi kamre mein.'),
+    ('Docker', 'Tech', 'App ko samaan samet dabbe mein band karo — har jagah waisa hi chalega.', 'Tiffin har jagah garam khana deta hai.'),
+    ('Kubernetes', 'Tech', 'Hazaaron dabbon (container) ka manager — khud sambhalta hai.', 'Bheed mein traffic police.'),
+    ('CI/CD', 'Tech', 'Code push, test khud, deploy khud — pipeline automatic.', 'Factory ki assembly line.'),
+    ('Git Branch', 'Tech', 'Alag line par kaam karo, main ko bina bigade, phir merge.', 'Draft copy par likho, final mein jodo.'),
+    ('Git Merge Conflict', 'Tech', 'Do logon ne ek hi line badli — Git poochhta hai kaunsi rakhoon.', 'Do dost ek hi page par alag likh dein.'),
+    ('OOP — Encapsulation', 'Tech', 'Data ko dabbe mein band rakho, bahar se sirf button dabao.', 'ATM se paisa nikalo, andar ki machine nahi chhedo.'),
+    ('OOP — Polymorphism', 'Tech', 'Ek naam, kai roop — start() car ka alag, bike ka alag.', 'Ek button, har machine ka apna kaam.'),
+    ('OOP — Inheritance', 'Tech', 'Bachcha parent ki khoobiyan leta hai, apni jodta hai.', 'ElectricCar, Car se bani.'),
+    ('OOP — Abstraction', 'Tech', 'Andar ka jhanjhat chhupao, sirf kaam dikhao.', 'Car chalao, engine samajhna zaroori nahi.'),
+    ('SOLID Principles', 'Tech', 'Achhe design ke paanch niyam — code badalna asaan rehta hai.', 'Ek class, ek zimmedari.'),
+    ('Design Pattern — Singleton', 'Tech', 'Poori app mein ek hi object — jaise ek hi principal.', 'School mein principal ek hi hota hai.'),
+    ('Design Pattern — Factory', 'Tech', 'Object banane ka kaam ek jagah — mangne par sahi cheez mile.', 'Pizza shop: naam bolo, pizza taiyaar.'),
+    ('Design Pattern — Observer', 'Tech', 'Ek badle toh sunne wale sabko khabar — notification system.', 'YouTube bell dabao, video aate hi khabar.'),
+    ('MVC', 'Tech', 'Model data, View dikhawa, Controller beech wala — saaf bantwara.', 'Kitchen, plate, waiter.'),
+    ('Thread vs Process', 'Tech', 'Process alag ghar, thread usi ghar ke kamre — yaadash saanjhi.', 'Ek browser, kai tab thread jaise.'),
+    ('Deadlock', 'Tech', 'Do kaam ek dusre ka intezaar karein, dono atke rahein.', 'Sankri gali mein do gaadiyan aamne-saamne.'),
+    ('Race Condition', 'Tech', 'Do kaam ek saath ek hi cheez badlein — jawab kismat par.', 'Ek hi seat do log book kar dein.'),
+    ('Mutex / Lock', 'Tech', 'Ek samay mein ek hi andar — bathroom ka kunda.', 'Taala laga hai toh intezaar karo.'),
+    ('Operating System', 'Tech', 'Computer ka manager — CPU, memory, file sab baantta hai.', 'Windows, Linux, Android sab OS hain.'),
+    ('Virtual Memory', 'Tech', 'RAM kam pade toh disk ko RAM jaisa dikhao — dheere lekin chale.', 'Mez bhar jaye toh farsh par kitaabein.'),
+    ('CPU Cache', 'Tech', 'CPU ke paas ki chhoti tez yaad — baar-baar ka data yahin.', 'Jeb mein rakha paisa, bank door hai.'),
+    ('Compiler vs Interpreter', 'Tech', 'Compiler poori kitaab ek baar anuvaad, interpreter line-by-line.', 'Java compile, Python interpret.'),
+    ('Garbage Collection', 'Tech', 'Bekaar memory khud saaf — Java/Python ka safai karmchari.', 'Kamra khud saaf ho jaye toh maza hai.'),
+    ('Pointer', 'Tech', 'Value nahi, value ka pata rakhta hai. C/C++ ki taakat aur khatra.', 'Ghar nahi, ghar ka address likha kagaz.'),
+    ('Machine Learning', 'Tech', 'Rules nahi, examples do — computer pattern khud seekhta hai.', '1000 photo dikhao, billi pehchan lega.'),
+    ('Supervised Learning', 'Tech', 'Jawab ke saath sikhao — ye billi hai, ye kutta.', 'Teacher ke saath padhai.'),
+    ('Unsupervised Learning', 'Tech', 'Bina jawab ke group banao — graahakon ke samooh.', 'Bina naam ke doston ke group pehchano.'),
+    ('Neural Network', 'Tech', 'Layers mein chhote units, weights adjust hote hain — training.', 'Dimaag ki nakal, maths se bani.'),
+    ('Deep Learning', 'Tech', 'Bahut gehri neural network — photo, awaaz, bhasha sab seekhe.', 'Chehra pehchanna deep learning hai.'),
+    ('LLM', 'Tech', 'Arabon shabdon par trained, agla shabd predict karke jawab bunta hai.', 'ChatGPT, Claude, Gemini sab LLM.'),
+    ('Token', 'Tech', 'LLM text ko tukdon mein padhta hai — API ka paisa token par.', 'Pizza slices mein khayi jati hai.'),
+    ('Embedding', 'Tech', 'Shabd ko numberon ki list banao — matlab paas toh number paas.', 'Raja aur rani ke number kareeb honge.'),
+    ('RAG', 'Tech', 'Pehle apni kitaab se dhoondho, phir LLM se jawab likhwao.', 'Open-book exam jaisa AI.'),
+    ('Prompt Engineering', 'Tech', 'Sawal achha poochho, jawab achha milega — AI se baat ki kala.', 'Saaf nirdesh, saaf kaam.'),
+    ('Overfitting', 'Tech', 'Model ne ratta maar liya — exam ke naye sawal par fail.', 'Sirf purane paper ratne wala vidyarthi.'),
+    ('Train-Test Split', 'Tech', 'Seekhne ka data alag, parakhne ka alag — imaandaar jaanch.', 'Practice paper aur asal exam alag.'),
+    ('Confusion Matrix', 'Tech', 'Sahi-galat ki table — model kahan chookta hai saaf dikhta hai.', 'Report card ka sach.'),
+    ('Precision vs Recall', 'Tech', 'Precision: jo bola sahi tha? Recall: jo tha sab pakda?', 'Spam filter dono mein santulan rakhta hai.'),
+    ('Gradient Descent', 'Tech', 'Pahad se neeche utarna — galti kam karne ki disha mein kadam.', 'Andhere mein dhalaan mehsoos karke utarna.'),
+    ('Backpropagation', 'Tech', 'Galti ko peeche baant kar har weight sudharo.', 'Team ki haar mein har khiladi ki galti ginna.'),
+    ('CNN', 'Tech', 'Photo dekhne wali network — kinare, aakar, chehra pehchanti hai.', 'Camera ka dimaag.'),
+    ('RNN / LSTM', 'Tech', 'Kram yaad rakhne wali network — bhasha aur samay ke liye.', 'Kahani sunte hue pichhli baat yaad rakhna.'),
+    ('Transformer', 'Tech', 'Attention se har shabd dusre ko dekhta hai — LLM ka dil.', 'Class mein sab ek dusre ko sunte hain.'),
+    ('Attention Mechanism', 'Tech', 'Kaun sa shabd kitna zaroori — model khud tay karta hai.', "'Bank' nadi kinara ya paisa, sandarbh batayega."),
+    ('Blockchain', 'Tech', 'Register ki copy sabke paas — badalna mushkil, bharosa asaan.', 'Mohalle ki saanjhi bahi-khata.'),
+    ('Encryption', 'Tech', 'Data ko taale mein band karo — chabi bina bekaar.', 'Band lifafa, sahi chabi se khule.'),
+    ('Hashing', 'Tech', 'Data ka fingerprint — ek akshar badla, fingerprint badal gaya.', 'Password hash mein rakha jata hai, asal nahi.'),
+    ('JWT Token', 'Tech', 'Login ka pass — server har baar pehchan leta hai bina database dekhe.', 'Mela ka haath wala band.'),
+    ('OAuth', 'Tech', 'Password diye bina dusri app ko seemit ijazat do.', 'Google se login wala button.'),
+    ('WebSocket', 'Tech', 'Server khud bhi bol sakta hai — chat aur live score yahi hai.', 'Phone call jaisi do-tarfa baat.'),
+    ('Polling vs Push', 'Tech', 'Baar-baar poochhna polling, khabar khud aana push.', 'Dakiya ka intezaar vs ghanti bajna.'),
+    ('Frontend Framework', 'Tech', 'React/Angular — website ke tukde bana kar jodo.', 'Lego blocks se ghar.'),
+    ('Virtual DOM', 'Tech', 'React pehle nakli page par badlav ginata hai, phir asli badalta hai.', 'Pehle draft, phir final copy.'),
+    ('State Management', 'Tech', 'App ki yaadash ek jagah — kaun login hai, cart mein kya hai.', 'Dukaan ka ek hi register.'),
+    ('Responsive Design', 'Tech', 'Website har screen par sahi dikhe — phone ho ya laptop.', 'Paani har bartan ka aakar leta hai.'),
+    ('SEO', 'Tech', 'Google search mein upar aane ki kala — sahi shabd, tez page.', 'Dukaan main road par ho toh graahak zyada.'),
+    ('Cloud Computing', 'Tech', 'Dusre ke server kiraye par — AWS, GCP, Azure.', 'Apna generator nahi, bijli board se lo.'),
+    ('Serverless', 'Tech', 'Server ki chinta nahi, sirf function likho, paisa kaam ka.', 'Taxi lo, gaadi kharidna nahi.'),
+    ('Edge Computing', 'Tech', 'Hisaab user ke paas karo — deri kam.', 'Mohalle ki dukaan, sheher ke mall se paas.'),
+    ('IoT', 'Tech', 'Roz ki cheezein internet se juden — bulb, ghadi, fridge.', 'Ghar phone se chale.'),
+    ('Cybersecurity', 'Tech', 'Data aur system ko choron se bachana — taala, chaukidaar, jaanch.', 'OTP kisi ko mat do, pehli suraksha.'),
+    ('Phishing', 'Tech', 'Nakli bank/site bana kar password churana.', 'Dikhne mein asli, andar jaal.'),
+    ('Firewall', 'Tech', 'Network ka chaukidaar — galat traffic roko.', 'Gate par guard, bina ijazat andar nahi.'),
+    ('VPN', 'Tech', 'Internet par band surang — data chhupa, jagah bhi badli lage.', 'Parda laga rickshaw.'),
+    ('Binary & Bits', 'Tech', 'Computer sirf 0-1 samajhta hai, baaki sab usi ka khel hai.', '5 matlab 101.'),
+    ('Quantum Computing', 'Tech', 'Qubit ek saath kai haalaton mein — kuch sawalon mein bijli tez.', 'Sikke ke dono pehlu ek saath.'),
+    ('AR vs VR', 'Tech', 'AR asli duniya par digital, VR poori nakli duniya.', 'Pokemon Go AR, headset VR.'),
+    ('5G', 'Tech', 'Tez mobile internet, kam deri — gaadiyon aur machine ke liye bhi.', '4G se kai guna tez aur furtila.'),
+    ('Big Data', 'Tech', 'Itna data ki aam auzaar chhote pad jayein — baant kar ginno.', 'Samundar ko balti se nahi naapte.'),
+    ('Data Pipeline', 'Tech', 'Data ka safar: nikalo, saaf karo, rakho, dikhao — ETL.', 'Khet se thali tak ka raasta.'),
+    ('API Rate Limiting', 'Tech', 'Ek samay mein seemit maang — server ko bheed se bachao.', 'Ek aadmi ko ek hi token.'),
+    ('Idempotency', 'Tech', 'Ek kaam baar-baar karo, natija ek hi — payment mein jaan hai.', 'Lift ka button sau baar dabao, lift ek hi aayegi.'),
+    ('CAP Theorem', 'Tech', 'Baante hue system mein teen mein se do hi milenge — chuno samajh kar.', 'Tez, sahi, hamesha chalu — do chuno.'),
+    ('Event-Driven Architecture', 'Tech', 'Kaam ghatna par chale — order aaya, email gaya, stock ghata.', 'Ghanti baji, darwaza khula.'),
+    ('Kafka', 'Tech', 'Sandeshon ki tez nadi — lakhon event sambhalta hai.', 'Railway station ki ghoshna pranali.'),
+    ('Redis', 'Tech', 'Memory mein rakha tez database — cache ka raja.', 'Mez par rakhi cheez turant milti hai.'),
+    ('Elasticsearch', 'Tech', 'Crores record mein shabd dhoondhna pal bhar mein.', 'Google jaisi khoj apni app mein.'),
+    ('Web Scraping', 'Tech', 'Website se data khud nikalo — program padhta hai, tum nahi.', 'Akhbaar ki katran khud banti jaye.'),
+    ('Automation', 'Tech', 'Roz ka dohra kaam machine ko do — samay bachaao.', 'Subah ki report khud ban jaye.'),
+    ('Version Control', 'Tech', 'Code ka time machine — kab kya badla, sab yaad.', 'Git bina coder adhoora.'),
+    ('Agile / Scrum', 'Tech', 'Chhote-chhote hisso mein kaam, har hafte dikhao, sudharo.', 'Poora saal chhup kar nahi, roz thoda.'),
+    ('System Design', 'Tech', 'Bade system ka naksha — lakhon user aayein toh kya hoga.', 'Pehle naksha, phir imaarat.'),
+    ('Horizontal Scaling', 'Tech', 'Ek bada server nahi, kai chhote server jodo.', 'Ek bada counter nahi, kai counter.'),
+    ('Database Sharding', 'Tech', 'Data ko tukdon mein baant kar alag serveron par rakho.', 'Almari ke khaane alag-alag.'),
+    ('Message Queue', 'Tech', 'Kaam line mein rakho, baari se niptao — bheed sambhal jati hai.', 'Token system wala bank.'),
+]
+
 class PuppyPet:
     def __init__(self, demo=False):
         self.demo = demo
@@ -1660,8 +1826,8 @@ class PuppyPet:
         m.add_command(label="🕐 Reminder timing set karo",
                       command=self.set_habit_timings)
         m.add_command(label="🍪 Treat feed karo", command=self.feed)
-        m.add_command(label="🧠 Aaj ka DSA + reel idea",
-                      command=lambda: self.show_daily_card(force=True))
+        m.add_command(label="🤯 Mind-blowing concept sikhao",
+                      command=lambda: self.show_concept())
         m.add_command(label="📝 Todo list", command=self.open_todos)
         m.add_separator()
         games = tk.Menu(m, tearoff=0, font=font)
@@ -1987,7 +2153,7 @@ class PuppyPet:
         self.say(f"{greet}, Navin! 🐶\n"
                  f"Main {self.data['name']} hoon, Level "
                  f"{level_of(self.data['xp'])}.\n"
-                 "Right-click karke mujhse chat karo (v5.7),\n"
+                 "Right-click karke mujhse chat karo (v5.8),\n"
                  "ya koi error copy karo — samjha dunga!",
                  seconds=10, speak=True)
         self._beep()
@@ -3313,18 +3479,36 @@ class PuppyPet:
             self.show_daily_card()
 
     def show_daily_card(self, force=False):
-        topic, question, hint = daily_pick(DSA_BANK)
-        reel = daily_pick(REEL_IDEAS)
         self.data["last_daily_card"] = today_str()
         save_data(self.data)
-        self.say(f"🧠 Aaj ka DSA ({topic})\n{question}\n"
-                 f"🎬 Reel idea: {reel}",
+        self.show_concept()
+
+    def show_concept(self):
+        """Har click par naya mind-blowing DSA/tech concept,
+        interactive buttons ke saath. Ek hi session mein repeat nahi."""
+        seen = getattr(self, "_seen_concepts", None)
+        if seen is None:
+            seen = self._seen_concepts = set()
+        pool = [c for c in CONCEPT_BANK if c[0] not in seen]
+        if not pool:
+            seen.clear()
+            pool = list(CONCEPT_BANK)
+        title, cat, exp, ex = random.choice(pool)
+        seen.add(title)
+        self.say(f"🤯 {title} ({cat})\n{exp}",
                  buttons=True,
-                 button_labels=("💡 Hint do", "Theek hai 👍"),
+                 button_labels=("📌 Example do", "🔁 Ek aur concept"),
                  button_commands=(
-                     lambda: self.say(f"💡 Hint\n{hint}", seconds=7),
-                     lambda: self.say("Shabash! Aaj ye dono nipta do. 🚀",
-                                      seconds=3)))
+                     lambda ex=ex, t=title: self.say(
+                         f"📌 {t} — example\n{ex}", buttons=True,
+                         button_labels=("🔁 Ek aur concept",
+                                        "Samajh gaya 👍"),
+                         button_commands=(
+                             self.show_concept,
+                             lambda: self.say(
+                                 "Shabash bhai! Ek concept pakka. 🚀",
+                                 seconds=3))),
+                     self.show_concept))
 
     # ---- todo manager
     def add_todo_dialog(self):
