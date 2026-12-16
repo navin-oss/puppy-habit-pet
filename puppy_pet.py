@@ -1987,7 +1987,7 @@ class PuppyPet:
         self.say(f"{greet}, Navin! 🐶\n"
                  f"Main {self.data['name']} hoon, Level "
                  f"{level_of(self.data['xp'])}.\n"
-                 "Right-click karke mujhse chat karo (v5.6),\n"
+                 "Right-click karke mujhse chat karo (v5.7),\n"
                  "ya koi error copy karo — samjha dunga!",
                  seconds=10, speak=True)
         self._beep()
@@ -2070,8 +2070,16 @@ class PuppyPet:
             for h in self.habits:
                 if h["id"] != habit["id"] and self.next_due[h["id"]] < floor:
                     self.next_due[h["id"]] = floor
-        self.say(f"{habit['emoji']} {habit['title']}\n{habit['message']}",
-                 buttons=True, speak=True)
+        if habit["id"].startswith("custom_"):
+            self.say(f"{habit['emoji']} {habit['title']}\n{habit['message']}",
+                     buttons=True, speak=True,
+                     button_labels=("✓ Done, chalu rakho",
+                                    "🛑 Task band karo"),
+                     button_commands=(self._habit_done,
+                                      self._stop_custom_task))
+        else:
+            self.say(f"{habit['emoji']} {habit['title']}\n{habit['message']}",
+                     buttons=True, speak=True)
         self.root.after(45000, self._reminder_timeout, habit["id"])
         self._beep()
         self.root.lift()
@@ -2086,6 +2094,22 @@ class PuppyPet:
             self.next_due[habit["id"]] = time.time() + max(
                 60, habit["interval_min"] * 60)
             self._set_expanded(False)
+
+    def _stop_custom_task(self):
+        """Task band karo = reminder hamesha ke liye hat jayega."""
+        habit = self.current_habit
+        if not habit:
+            return
+        self.current_habit = None
+        self.habits = [h for h in self.habits if h["id"] != habit["id"]]
+        self.data["custom_habits"] = [
+            h for h in self.data["custom_habits"]
+            if h["id"] != habit["id"]]
+        self.next_due.pop(habit["id"], None)
+        save_data(self.data)
+        self.say(f"🛑 Task band kar diya: '{habit['title']}'\n"
+                 "Ab iska reminder nahi aayega. Chahiye toh dobara "
+                 "laga lena bhai.", seconds=5)
 
     def _habit_done(self):
         habit = self.current_habit
@@ -3394,9 +3418,15 @@ class PuppyPet:
                 self.data["happiness"] = min(100, self.data["happiness"] + 8)
                 self._particles("🍪", 6)
                 self._jump()
-                self.celebrate(f"Todo complete: {todo['text']} ✅\n"
-                               "Mujhe khana mil gaya, thank you! (+10 XP)",
-                               xp=10)
+                if not self.data["todos"]:
+                    self.celebrate(
+                        "🎉 Bhai, teri todo list khatm ho gayi!\n"
+                        "Aaj tu bahut badhiya kiya, sab kaam pura! "
+                        "Mujhe khana bhi mil gaya. (+10 XP)", xp=10)
+                else:
+                    self.celebrate(f"Todo complete: {todo['text']} ✅\n"
+                                   "Mujhe khana mil gaya, thank you! (+10 XP)",
+                                   xp=10)
                 return
 
     def _todo_reminder_check(self):
@@ -3406,10 +3436,13 @@ class PuppyPet:
                 and not self.game_mode and not self.hiding
                 and not self.fetching and not self.sleeping
                 and not self.away):
-            todo = pending[0]
-            self._next_todo_remind = time.time() + 45 * 60
-            self.say(f"📝 Todo yaad hai na?\n'{todo['text']}' — "
-                     f"kul {len(pending)} todo bache hain.",
+            self._todo_rotate = getattr(self, "_todo_rotate", 0)
+            todo = pending[self._todo_rotate % len(pending)]
+            self._todo_rotate += 1
+            self._next_todo_remind = time.time() + 30 * 60
+            baaki = "\n".join(f"• {t['text']}" for t in pending[:4])
+            self.say(f"📝 Bhai, todo yaad hai na?\n"
+                     f"'{todo['text']}' kiya kya?\n{baaki}",
                      buttons=True,
                      button_labels=("✅ Ho gaya!", "⏰ Baad mein"),
                      button_commands=(
